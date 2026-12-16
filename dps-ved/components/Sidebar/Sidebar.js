@@ -102,16 +102,15 @@ const menuItems = [
           { title: 'List', path: '/dashboard/staff' },
           { title: 'Staff Position', path: '/dashboard/staff/position' },
           { title: 'Staff Qualification', path: '/dashboard/staff/qualification' },
-          { title: 'Staff Department', path: '/dashboard/staff/department' },
           { title: 'User Type', path: '/dashboard/staff/usertype' },
           { title: 'Import Staffs', path: '/dashboard/staff/import' },
           { title: 'Assign User Type', path: '/dashboard/staff/assign' },
           { title: 'Vacancy', path: '/dashboard/staff/vacancy' },
           { title: 'Update Staff', path: '/dashboard/staff/update' },
           { title: 'Class Teacher', path: '/dashboard/staff/class-teacher' },
-          { title: 'Access Category', path: '/dashboard/staff/access' },
         ]
-      }
+      },
+      { title: 'Reports', path: '/dashboard/staff/reports' },
     ]
   },
   { id: 'elearning', title: 'E-Learning', icon: <HiOutlineDesktopComputer size={20} />, path: '/dashboard/elearning' },
