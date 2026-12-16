@@ -1,11 +1,12 @@
 'use client';
 import { useState } from 'react';
+import { useStoredList } from '@/components/ClassroomActivity/ClassroomActivity';
 import styles from './page.module.css';
 
 export default function AssignmentCategoryPage() {
   const [activeTab, setActiveTab] = useState('Add Category');
   const [categoryName, setCategoryName] = useState('');
-  const [categories, setCategories] = useState([]);
+  const [categories, setCategories] = useStoredList('dps_assignment_categories');
 
   const handleSubmit = (e) => {
     e.preventDefault();
