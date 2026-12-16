@@ -1,0 +1,245 @@
+.importPage {
+  animation: fadeIn 0.4s ease-out;
+  padding: 24px;
+  background-color: #f4f6f9;
+  min-height: calc(100vh - 60px);
+}
+
+.header {
+  font-size: 18px;
+  color: #333;
+  font-weight: 500;
+  margin: 0 0 24px 0;
+}
+
+.infoCards {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.downloadCard {
+  background: #eef2fa;
+  border-left: 4px solid #4a90e2;
+  padding: 16px;
+  border-radius: 4px;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.downloadIcon {
+  color: #4a90e2;
+  margin-top: 4px;
+}
+
+.downloadText h4 {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.downloadText p {
+  margin: 0;
+  font-size: 13px;
+  color: #555;
+}
+
+.downloadText a {
+  color: #4a90e2;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.requiredCard {
+  background: #fcf1f1;
+  border-left: 4px solid #dc3545;
+  padding: 16px;
+  border-radius: 4px;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.requiredIcon {
+  color: #dc3545;
+  margin-top: 4px;
+}
+
+.requiredText h4 {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.requiredText p {
+  margin: 0;
+  font-size: 13px;
+  color: #555;
+}
+
+.mainContent {
+  display: flex;
+  gap: 24px;
+}
+
+.leftPanel {
+  flex: 2;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  border: 1px solid #eef0f3;
+}
+
+.stepper {
+  display: flex;
+  border-bottom: 1px solid #eef0f3;
+  padding: 16px 24px;
+  align-items: center;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #888;
+  flex: 1;
+}
+
+.step.active {
+  color: #4a90e2;
+  font-weight: 500;
+}
+
+.stepNumber {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #eee;
+  color: #888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.step.active .stepNumber {
+  background: #4a90e2;
+  color: white;
+}
+
+.stepDivider {
+  flex: 1;
+  height: 1px;
+  background: #eee;
+  margin: 0 16px;
+}
+
+.stepContent {
+  padding: 32px 24px;
+}
+
+.stepContent h3 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.stepContent p {
+  margin: 0 0 24px 0;
+  font-size: 13px;
+  color: #666;
+}
+
+.uploadBox {
+  border: 2px dashed #ced4da;
+  border-radius: 8px;
+  padding: 48px;
+  text-align: center;
+  background: #f8f9fa;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 24px;
+}
+
+.uploadBox:hover {
+  border-color: #4a90e2;
+  background: #f1f7ff;
+}
+
+.uploadIcon {
+  color: #4a90e2;
+  margin-bottom: 16px;
+}
+
+.uploadText {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.uploadSubtext {
+  font-size: 13px;
+  color: #888;
+}
+
+.nextBtn {
+  background: #4a90e2;
+  color: white;
+  border: none;
+  padding: 10px 32px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  float: right;
+}
+
+.rightPanel {
+  flex: 1;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  border: 1px solid #eef0f3;
+  padding: 24px;
+}
+
+.rightPanel h3 {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.mappingTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mappingTable th {
+  text-align: left;
+  padding: 12px 8px;
+  border-bottom: 1px solid #eef0f3;
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+  background: #f8f9fa;
+}
+
+.mappingTable td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #eef0f3;
+  font-size: 13px;
+  color: #333;
+}
+
+.fieldLabel {
+  background: #eef2fa;
+  color: #4a90e2;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}

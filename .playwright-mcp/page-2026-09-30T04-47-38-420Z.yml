@@ -1,0 +1,194 @@
+- generic [ref=f6e1]:
+  - banner [ref=f6e2]:
+    - navigation [ref=f6e3]:
+      - button "Toggle navigation" [ref=f6e4] [cursor=pointer]
+      - list [ref=f6e10]:
+        - listitem
+        - listitem [ref=f6e11]:
+          - link "Support" [ref=f6e12] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=f6e14]:
+          - link " What’s New" [ref=f6e15] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=f6e16]: 
+            - text: What’s New
+        - listitem [ref=f6e17]:
+          - link [ref=f6e18] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=f6e21]:
+          - link [ref=f6e22] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=f6e25]:
+          - link [ref=f6e26] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=f6e130]:
+          - generic [ref=f6e132] [cursor=pointer]
+        - listitem [ref=f6e30]:
+          - link "delhipublicschool" [ref=f6e31] [cursor=pointer]:
+            - /url: "#"
+  - generic [ref=f6e36]:
+    - complementary [ref=f6e37]:
+      - generic [ref=f6e38]:
+        - generic "Delhi Public School, Biratnagar" [ref=f6e39]:
+          - link [ref=f6e40] [cursor=pointer]:
+            - /url: https://ingrails.com/school/client?token=1790743614
+            - img "User Image" [ref=f6e41]
+            - paragraph [ref=f6e42]: Delhi Public School, Biratnagar
+          - paragraph [ref=f6e44]: "Client ID: N-0990"
+          - searchbox "Search menus" [ref=f6e46]
+        - list [ref=f6e47]:
+          - generic [ref=f6e48]:
+            - paragraph [ref=f6e49] [cursor=pointer]:
+              - generic [ref=f6e50]: Academic
+              - generic [ref=f6e51]: 
+            - text:                        
+          - generic [ref=f6e52]:
+            - paragraph [ref=f6e53] [cursor=pointer]:
+              - generic [ref=f6e54]: Student Management
+              - generic [ref=f6e55]: 
+            - text:                                      
+          - paragraph [ref=f6e57] [cursor=pointer]:
+            - generic [ref=f6e58]: Notifications
+            - generic [ref=f6e59]: 
+          - generic [ref=f6e60]:
+            - paragraph [ref=f6e61] [cursor=pointer]:
+              - generic [ref=f6e62]: Staff Management
+              - generic [ref=f6e63]: 
+            - text:                    
+          - generic [ref=f6e64]:
+            - paragraph [ref=f6e65] [cursor=pointer]:
+              - generic [ref=f6e66]: E-Learning
+              - generic [ref=f6e67]: 
+            - text:               
+          - generic [ref=f6e68]:
+            - paragraph [ref=f6e69] [cursor=pointer]:
+              - generic [ref=f6e70]: Attendance Management
+              - generic [ref=f6e71]: 
+            - text:             
+          - generic [ref=f6e72]:
+            - paragraph [ref=f6e73] [cursor=pointer]:
+              - generic [ref=f6e74]: Exam Management
+              - generic [ref=f6e75]: 
+            - text:                                                  
+          - generic [ref=f6e76]:
+            - paragraph [ref=f6e77] [cursor=pointer]:
+              - generic [ref=f6e78]: Library Management
+              - generic [ref=f6e79]: 
+            - text:                      
+          - generic [ref=f6e80]:
+            - paragraph [ref=f6e81] [cursor=pointer]:
+              - generic [ref=f6e82]: Admission Portal
+              - generic [ref=f6e83]: 
+            - text:    
+          - generic [ref=f6e84]:
+            - paragraph [ref=f6e85] [cursor=pointer]:
+              - generic [ref=f6e86]: Content Management
+              - generic [ref=f6e87]: 
+            - text:              
+          - generic [ref=f6e88]:
+            - paragraph [ref=f6e89] [cursor=pointer]:
+              - generic [ref=f6e90]: Settings
+              - generic [ref=f6e91]: 
+            - text:                           
+          - generic [ref=f6e92]:
+            - paragraph [ref=f6e93] [cursor=pointer]:
+              - generic [ref=f6e94]: Tools/Extras
+              - generic [ref=f6e95]: 
+            - text:             
+          - paragraph [ref=f6e97] [cursor=pointer]:
+            - generic [ref=f6e98]: Account
+            - generic [ref=f6e99]: 
+    - complementary [ref=f6e100]:
+      - generic [ref=f6e421]:
+        - generic [ref=f6e422]:
+          - generic [ref=f6e424]:
+            - generic [ref=f6e425]:
+              - button "Communication" [ref=f6e426] [cursor=pointer]
+              - button "Print" [active] [ref=f6e429] [cursor=pointer]
+              - generic [ref=f6e479]: Print & view result, id card, certificate, admit cards
+              - button "Records" [ref=f6e434] [cursor=pointer]
+              - button "Manage" [ref=f6e437] [cursor=pointer]
+            - generic [ref=f6e483]:
+              - heading "Print Actions:" [level=6] [ref=f6e484]
+              - generic [ref=f6e485]:
+                - button "Result" [ref=f6e486] [cursor=pointer]
+                - button "ID Card" [ref=f6e487] [cursor=pointer]
+                - button "Admit Card" [ref=f6e488] [cursor=pointer]
+                - button "Certificate" [ref=f6e489] [cursor=pointer]
+                - button "CAS" [ref=f6e490] [cursor=pointer]
+          - generic [ref=f6e449]:
+            - generic [ref=f6e450]:
+              - generic [ref=f6e451]:
+                - combobox [ref=f6e453]:
+                  - option "Select Class" [selected]
+                  - option "All Class"
+                  - option "Foundation"
+                  - option "Prep-I"
+                  - option "Prep-II"
+                  - option "1"
+                  - option "2"
+                  - option "3"
+                  - option "4"
+                  - option "5"
+                  - option "6"
+                  - option "7"
+                  - option "8"
+                  - option "9"
+                  - option "10"
+                  - option "11"
+                  - option "12"
+                  - option "Left"
+                  - option "Pass-out"
+                - combobox [ref=f6e455]:
+                  - option "Select Section" [selected]
+                  - option "All Section"
+                  - option "A"
+                  - option "B"
+                  - option "Commerce"
+                  - option "Science"
+                - combobox [ref=f6e457]:
+                  - option "Order By Name" [selected]
+                  - option "Order By Id"
+                  - option "Order By Roll No."
+                  - option "Order By Class"
+                  - option "Order By Section"
+                  - option "Order By HSEB"
+                - combobox [ref=f6e459]:
+                  - option "Select Enrollment" [selected]
+                  - option "Day Scholar"
+                  - option "Day Boarder"
+                  - option "Semi Day Boarder"
+                  - option "Boarder"
+                  - option "New Enrollment"
+                - button "+ More Filters" [ref=f6e461] [cursor=pointer]
+              - generic [ref=f6e464]:
+                - textbox "Search students by name, roll number, or ID" [ref=f6e469]
+                - button "Search" [ref=f6e470] [cursor=pointer]
+            - generic [ref=f6e476]:
+              - strong [ref=f6e477]: Select Class & Section
+              - paragraph [ref=f6e478]: Please choose a class and section to view the student list.
+        - text:                  
+    - contentinfo [ref=f6e101]:
+      - paragraph [ref=f6e102]: Copyright
+      - paragraph [ref=f6e106]:
+        - text: "2026"
+        - link "Veda App" [ref=f6e107] [cursor=pointer]:
+          - /url: https://www.veda-app.com/
+        - text: . All Rights Reserved
+  - generic [ref=f6e108]:
+    - generic [ref=f6e109] [cursor=pointer]
+    - generic [ref=f6e111]:
+      - generic [ref=f6e112]:
+        - generic [ref=f6e113]:
+          - generic [ref=f6e114] [cursor=pointer]: FAQ
+          - generic [ref=f6e115] [cursor=pointer]: Videos
+        - combobox [ref=f6e118]
+      - generic [ref=f6e119]:
+        - generic [ref=f6e120]:
+          - heading [level=2] [ref=f6e123]:
+            - text: Veda Sathi
+            - superscript [ref=f6e124]: Beta
+          - button "×" [ref=f6e125] [cursor=pointer]
+        - generic [ref=f6e127]:
+          - textbox "Ask your Questions" [ref=f6e128]
+          - button "➤" [ref=f6e129] [cursor=pointer]

@@ -1,0 +1,161 @@
+.studentsPage {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ── Filters ── */
+.filterCard {
+  margin-bottom: 24px;
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+.filterGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+
+/* ── Table Elements ── */
+.tableCard {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.cardTitle {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.resultCount {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  background: var(--bg-body);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+}
+
+/* Cell contents */
+.studentInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.studentName {
+  font-weight: 600;
+  color: var(--text-primary);
+  display: block;
+  transition: color var(--transition-fast);
+}
+
+.studentName:hover {
+  color: var(--primary);
+}
+
+.studentGender {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.idInfo, .classInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.studentId, .className {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.rollNo, .sectionName {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.guardianName {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.contactLinks {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.contactLinks a {
+  color: var(--text-tertiary);
+  transition: color var(--transition-fast);
+}
+
+.contactLinks a:hover {
+  color: var(--primary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Pagination ── */
+.paginationWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-light);
+}
+
+.paginationInfo {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .filterGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .filterGrid .search-box {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .headerActions {
+    margin-top: 16px;
+    width: 100%;
+  }
+  
+  .headerActions button {
+    flex: 1;
+  }
+  
+  .filterGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .paginationWrapper {
+    flex-direction: column;
+    gap: 16px;
+  }
+}

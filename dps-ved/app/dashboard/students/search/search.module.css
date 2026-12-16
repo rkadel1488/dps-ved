@@ -1,0 +1,254 @@
+.searchPage {
+  animation: fadeIn 0.4s ease-out;
+  padding: 24px;
+  background-color: #f4f6f9;
+  min-height: calc(100vh - 60px);
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  border: 1px solid #eef0f3;
+}
+
+.header {
+  padding: 16px 24px;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.title {
+  font-size: 18px;
+  color: #333;
+  font-weight: 500;
+  margin: 0;
+}
+
+.controlsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid #eef0f3;
+}
+
+.actionButtons {
+  display: flex;
+  gap: 8px;
+}
+
+.actionBtn {
+  background: #f1f3f5;
+  border: 1px solid #e0e4e8;
+  color: #6c757d;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.actionBtn:hover {
+  background: #e2e6ea;
+}
+
+.searchForm {
+  flex-grow: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.searchWrapper {
+  display: flex;
+  border: 1px solid #4a90e2;
+  border-radius: 4px;
+  width: 100%;
+  max-width: 1000px;
+  overflow: hidden;
+  align-items: center;
+  background: white;
+}
+
+.searchIcon {
+  padding: 0 12px;
+  color: #999;
+}
+
+.searchInput {
+  flex-grow: 1;
+  border: none;
+  padding: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.searchBtn {
+  background: #4a90e2;
+  color: white;
+  border: none;
+  padding: 8px 24px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.totalText {
+  padding: 16px 24px;
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+.totalNum {
+  color: #0056b3;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.studentTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.studentTable th {
+  background: #fafbfa;
+  padding: 12px 16px;
+  font-size: 12px;
+  color: #666;
+  text-transform: uppercase;
+  font-weight: 600;
+  border-bottom: 1px solid #eef0f3;
+  text-align: left;
+}
+
+.studentTable td {
+  padding: 16px;
+  border-bottom: 1px solid #eef0f3;
+  font-size: 13px;
+  color: #333;
+}
+
+.studentIdentity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f1f3f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: bold;
+  color: #666;
+}
+
+.avatarImage {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.studentName {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.badge {
+  background: #fff3cd;
+  color: #856404;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.academics p, .contact p {
+  margin: 0 0 4px 0;
+  color: #666;
+}
+
+.loginDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pwdBox {
+  display: flex;
+  align-items: center;
+  background: #f8f9fa;
+  padding: 4px 8px;
+  border-radius: 4px;
+  justify-content: space-between;
+}
+
+.pwdIcons {
+  display: flex;
+  gap: 8px;
+  color: #4a90e2;
+  cursor: pointer;
+}
+
+.statusBtns {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.statusBtn {
+  background: white;
+  border: 1px solid #28a745;
+  color: #28a745;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.actionBtns {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.actionBtnBlue {
+  background: #e7f1ff;
+  border: 1px solid #4a90e2;
+  color: #4a90e2;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.infoIcon {
+  color: #adb5bd;
+  margin-left: 4px;
+  font-size: 14px;
+}
+
+.statusBtnActive {
+  border-color: #28a745;
+  color: #28a745;
+  background-color: #f6ffed;
+  cursor: pointer;
+}
+
+.statusBtnInactive {
+  border-color: #dc3545;
+  color: #dc3545;
+  background-color: #fff2f0;
+  cursor: pointer;
+}

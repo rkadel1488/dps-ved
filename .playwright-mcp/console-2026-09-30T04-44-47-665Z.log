@@ -1,0 +1,9 @@
+[    1252ms] [LOG] Device ID generated and saved: d3df392b @ https://ingrails.com/school/:1237
+[    1259ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ https://ingrails.com/school/:0
+[  127344ms] [WARNING] Lit has been loaded from a bundle that combines all core features into a single file. To reduce transfer size and parsing cost, consider using the `lit` npm package directly in your project. @ https://ingrails.com/school/admin_panel/js/client/lit-core.min.js:118
+[  128228ms] [WARNING] Google Maps JavaScript API has been loaded directly without loading=async. This can result in suboptimal performance. For best-practice loading patterns please see https://goo.gle/js-api-loading @ https://maps.googleapis.com/maps/api/js?key=AIzaSyBFVIiNhrYb9qCMmOAeb6TtFA6DQj8WQzQ:329
+[  128352ms] [WARNING] Lit has been loaded from a bundle that combines all core features into a single file. To reduce transfer size and parsing cost, consider using the `lit` npm package directly in your project. @ https://cdn.jsdelivr.net/gh/lit/dist@3/all/lit-all.min.js:114
+[  128447ms] Uncaught TypeError: Cannot read properties of null (reading 'style')
+    at eval (:146:10)
+[  145770ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ https://ingrails.com/admission_assets/js/datepicker/bootstrap-datepicker-position-fix.js:0
+[  256563ms] [ERROR] Failed to load resource: the server responded with a status of 403 (Forbidden) @ https://ingrails.com/school/assets/logo/:0

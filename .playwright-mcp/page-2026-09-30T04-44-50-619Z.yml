@@ -1,0 +1,42 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e6]:
+      - group "1 / 1" [ref=e10]:
+        - img "Veda App" [ref=e13]
+      - paragraph [ref=e15]:
+        - text: To learn more about our products please connect with our Sales Team at
+        - link "+977 9801856410" [ref=e16] [cursor=pointer]:
+          - /url: tel:+977 9801856410
+        - text: or email us at
+        - link "sales@ingrails.com" [ref=e17] [cursor=pointer]:
+          - /url: mailto:sales@ingrails.com
+        - text: .
+    - generic [ref=e18]:
+      - generic [ref=e20]:
+        - img "Veda" [ref=e21]
+        - paragraph [ref=e23]: Session Invalid
+        - generic [ref=e24]:
+          - generic [ref=e25]:
+            - textbox [aria-hidden]
+            - generic [ref=e26]: Email
+            - textbox "Email / Username" [ref=e27]
+            - generic [ref=e28]: Password
+            - textbox "Enter Password Here" [ref=e29]
+            - generic [ref=e30] [cursor=pointer]: 
+            - button "Log in" [ref=e31] [cursor=pointer]
+          - link "Forgot Password?" [ref=e32] [cursor=pointer]:
+            - /url: "#"
+      - generic [ref=e33]:
+        - navigation [ref=e34]
+        - generic [ref=e35]:
+          - text: By
+          - link "Ingrails" [ref=e36] [cursor=pointer]:
+            - /url: https://ingrails.com/
+        - link "Contact Support" [ref=e38] [cursor=pointer]:
+          - /url: https://veda-app.com/contact
+        - link "Privacy Policy and Terms of Usage" [ref=e40] [cursor=pointer]:
+          - /url: https://veda-app.com/privacy-policy
+  - iframe [ref=e43]:
+    - generic [ref=f1e6]:
+      - text: protected by
+      - strong [ref=f1e7]: reCAPTCHA

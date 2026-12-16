@@ -1,0 +1,45 @@
+'use client';
+import { useState } from 'react';
+import ReportFilterBar from '@/components/UI/ReportFilterBar';
+import ReportTable from '@/components/UI/ReportTable';
+import { useStudents } from '@/lib/StudentContext';
+
+export default function PickupReport() {
+  const { students } = useStudents();
+  const [filteredData, setFilteredData] = useState([]);
+  const [hasSearched, setHasSearched] = useState(false);
+
+  const handleSearch = (filters) => {
+    let result = [...students];
+    if (filters.class) {
+      result = result.filter(s => String(s.class) === String(filters.class));
+    }
+    if (filters.section) {
+      result = result.filter(s => String(s.section) === String(filters.section));
+    }
+    setFilteredData(result);
+    setHasSearched(true);
+  };
+
+  return (
+    <div>
+      <h1 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '20px' }}>Student Pick up Report</h1>
+      <ReportFilterBar onSearch={handleSearch} filters={['class', 'section']} />
+
+      {hasSearched && (
+        <ReportTable 
+          headers={['S.N.', 'Name', 'Class', 'Section']}
+          data={filteredData}
+          renderRow={(student, index) => (
+            <tr key={student.id} style={{ borderBottom: '1px solid #eee' }}>
+              <td style={{ padding: '12px' }}>{index + 1}</td>
+              <td style={{ padding: '12px' }}>{student.name}</td>
+              <td style={{ padding: '12px' }}>{student.class}</td>
+              <td style={{ padding: '12px' }}>{student.section || '-'}</td>
+            </tr>
+          )}
+        />
+      )}
+    </div>
+  );
+}
