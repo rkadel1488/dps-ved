@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { HiX } from 'react-icons/hi';
 import styles from './StudentEditModal.module.css';
+import { ClassOptions, SectionOptions } from '@/components/ClassOptions/ClassOptions';
 
 export default function StudentEditModal({ student, onClose, onSave }) {
   const [formData, setFormData] = useState({ ...student });
@@ -107,19 +108,9 @@ export default function StudentEditModal({ student, onClose, onSave }) {
                 
                 <div className={styles.formGroup}>
                   <label>Class</label>
-                  <select name="class" value={formData.class || ''} onChange={handleChange} className={styles.select}>
+                  <select name="class" value={formData.class || ''} onChange={(e) => { handleChange(e); setFormData((prev) => ({ ...prev, section: '' })); }} className={styles.select}>
                     <option value="">Select Class</option>
-                    <option value="Class 1">Class 1</option>
-                    <option value="Class 2">Class 2</option>
-                    <option value="Class 3">Class 3</option>
-                    <option value="Class 4">Class 4</option>
-                    <option value="Class 5">Class 5</option>
-                    <option value="Class 6">Class 6</option>
-                    <option value="Class 7">Class 7</option>
-                    <option value="Class 8">Class 8</option>
-                    <option value="Class 9">Class 9</option>
-                    <option value="Class 10">Class 10</option>
-                    <option value="Left">Left</option>
+                    <ClassOptions />
                   </select>
                 </div>
                 
@@ -127,10 +118,7 @@ export default function StudentEditModal({ student, onClose, onSave }) {
                   <label>Section</label>
                   <select name="section" value={formData.section || ''} onChange={handleChange} className={styles.select}>
                     <option value="">Select Section</option>
-                    <option value="A">A</option>
-                    <option value="B">B</option>
-                    <option value="C">C</option>
-                    <option value="D">D</option>
+                    <SectionOptions cls={formData.class} />
                   </select>
                 </div>
                 

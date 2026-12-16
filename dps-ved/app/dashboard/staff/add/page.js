@@ -233,7 +233,7 @@ function AddEditStaffForm() {
                         <td><strong>{c.name}</strong></td>
                         <td>
                           <input type="checkbox" aria-label={`All sections of ${c.name}`}
-                            checked={picked.length === c.sections.length}
+                            checked={c.sections.every((s) => picked.includes(s))}
                             onChange={(e) => toggleClass(c.name, e.target.checked)} />
                         </td>
                         <td style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 16px' }}>

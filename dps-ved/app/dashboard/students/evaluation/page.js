@@ -2,10 +2,11 @@
 import { useState } from 'react';
 import { HiOutlineSearch } from 'react-icons/hi';
 import styles from './evaluation.module.css';
+import { ClassOptions, SectionOptions } from '@/components/ClassOptions/ClassOptions';
 
 export default function StudentEvaluationPage() {
   const [selectedClass, setSelectedClass] = useState('1');
-  const [selectedSection, setSelectedSection] = useState('A');
+  const [selectedSection, setSelectedSection] = useState('Vega');
   const [selectedTerm, setSelectedTerm] = useState('First Term');
 
   // Mock students for evaluation
@@ -30,11 +31,9 @@ export default function StudentEvaluationPage() {
           <select 
             className={styles.filterSelect}
             value={selectedClass}
-            onChange={(e) => setSelectedClass(e.target.value)}
+            onChange={(e) => { setSelectedClass(e.target.value); setSelectedSection(''); }}
           >
-            <option value="1">Class 1</option>
-            <option value="2">Class 2</option>
-            <option value="3">Class 3</option>
+            <ClassOptions />
           </select>
         </div>
 
@@ -45,8 +44,8 @@ export default function StudentEvaluationPage() {
             value={selectedSection}
             onChange={(e) => setSelectedSection(e.target.value)}
           >
-            <option value="A">Section A</option>
-            <option value="B">Section B</option>
+            <option value="">Select Section</option>
+            <SectionOptions cls={selectedClass} />
           </select>
         </div>
 

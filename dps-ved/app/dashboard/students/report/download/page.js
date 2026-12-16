@@ -3,6 +3,7 @@ import { useState } from 'react';
 import useSWR from 'swr';
 import styles from './download.module.css';
 import { useStudents } from '@/lib/StudentContext';
+import { SectionOptions } from '@/components/ClassOptions/ClassOptions';
 import { useToast } from '@/components/Toast/ToastProvider';
 import { HiOutlineSearch } from 'react-icons/hi';
 
@@ -84,16 +85,14 @@ export default function DownloadReport() {
 
         {/* Filters Top Row */}
         <div className={styles.filtersGrid}>
-          <select className={styles.select} value={filterClass} onChange={e => { setFilterClass(e.target.value); setCurrentPage(1); }}>
+          <select className={styles.select} value={filterClass} onChange={e => { setFilterClass(e.target.value); setFilterSection(''); setCurrentPage(1); }}>
             <option value="">All Classes</option>
             {classes.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}
           </select>
           
           <select className={styles.select} value={filterSection} onChange={e => { setFilterSection(e.target.value); setCurrentPage(1); }}>
             <option value="">All Section</option>
-            <option value="A">A</option>
-            <option value="B">B</option>
-            <option value="C">C</option>
+            <SectionOptions cls={filterClass} />
           </select>
 
           <select className={styles.select} value={filterFormat} onChange={e => setFilterFormat(e.target.value)}>

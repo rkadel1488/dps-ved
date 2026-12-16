@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { HiOutlineUpload, HiOutlineCheck } from 'react-icons/hi';
 import styles from './document-upload.module.css';
+import { ClassOptions, SectionOptions } from '@/components/ClassOptions/ClassOptions';
 
 export default function StudentDocumentBulkUploadPage() {
   const [selectedClass, setSelectedClass] = useState('All');
@@ -27,12 +28,10 @@ export default function StudentDocumentBulkUploadPage() {
           <select 
             className={styles.filterSelect}
             value={selectedClass}
-            onChange={(e) => setSelectedClass(e.target.value)}
+            onChange={(e) => { setSelectedClass(e.target.value); setSelectedSection('All'); }}
           >
             <option value="All">All</option>
-            <option value="1">Class 1</option>
-            <option value="2">Class 2</option>
-            <option value="3">Class 3</option>
+            <ClassOptions />
           </select>
         </div>
 
@@ -44,8 +43,7 @@ export default function StudentDocumentBulkUploadPage() {
             onChange={(e) => setSelectedSection(e.target.value)}
           >
             <option value="All">All</option>
-            <option value="A">Section A</option>
-            <option value="B">Section B</option>
+            <SectionOptions cls={selectedClass} />
           </select>
         </div>
 

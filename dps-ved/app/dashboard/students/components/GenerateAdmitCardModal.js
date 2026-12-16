@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import styles from './GenerateResultModal.module.css';
+import { ClassOptions, SectionOptions } from '@/components/ClassOptions/ClassOptions';
 
 export default function GenerateAdmitCardModal({ onClose }) {
   const [useCustomTemplates, setUseCustomTemplates] = useState(false);
@@ -34,15 +35,13 @@ export default function GenerateAdmitCardModal({ onClose }) {
               <option value="TA-II">TA-II</option>
               <option value="Final">Final</option>
             </select>
-            <select className={styles.selectInput} value={studentClass} onChange={(e) => setStudentClass(e.target.value)}>
+            <select className={styles.selectInput} value={studentClass} onChange={(e) => { setStudentClass(e.target.value); setSection(''); }}>
               <option value="">Select Class</option>
-              <option value="1">Class 1</option>
-              <option value="2">Class 2</option>
+              <ClassOptions />
             </select>
             <select className={styles.selectInput} value={section} onChange={(e) => setSection(e.target.value)}>
               <option value="">Select Section</option>
-              <option value="A">A</option>
-              <option value="B">B</option>
+              <SectionOptions cls={studentClass} />
             </select>
           </div>
           <div style={{ display: 'flex', justifyContent: 'center', marginTop: '20px' }}>

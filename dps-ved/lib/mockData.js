@@ -26,24 +26,23 @@ export const dashboardStats = {
   upcomingEvents: 5,
 };
 
+// Sections by class group. Pre-primary sections weren't specified; 'A' is a placeholder.
+const PRE_PRIMARY = ['A'];
+const sectionsFor = (name) => {
+  const n = Number(name);
+  if (!n) return PRE_PRIMARY;
+  if (n <= 2) return ['Vega', 'Saturn'];
+  if (n <= 7) return ['A', 'B'];
+  if (n <= 10) return ['CBSE', 'NEB'];
+  return ['Science', 'Commerce'];
+};
+const classNames = ['Pre-Foundation', 'Foundation', 'Prep I', 'Prep II', ...Array.from({ length: 12 }, (_, i) => String(i + 1))];
+const allSections = [...new Set(classNames.flatMap(sectionsFor))];
 export const classes = [
-  { id: 1, name: 'Foundation', sections: ['A', 'B', 'CBSE', 'Commerce', 'Einstein', 'NEB', 'Newton', 'Rigel', 'Saturn', 'Science', 'Vega', 'Venus'] },
-  { id: 2, name: 'Prep-I', sections: ['A', 'B', 'CBSE', 'Commerce', 'Einstein', 'NEB', 'Newton', 'Rigel', 'Saturn', 'Science', 'Vega', 'Venus'] },
-  { id: 3, name: 'Prep-II', sections: ['A', 'B', 'CBSE', 'Commerce', 'Einstein', 'NEB', 'Newton', 'Rigel', 'Saturn', 'Science', 'Vega', 'Venus'] },
-  { id: 4, name: '1', sections: ['A', 'B', 'CBSE', 'Commerce', 'Einstein', 'NEB', 'Newton', 'Rigel', 'Saturn', 'Science', 'Vega', 'Venus'] },
-  { id: 5, name: '2', sections: ['A', 'B', 'CBSE', 'Commerce', 'Einstein', 'NEB', 'Newton', 'Rigel', 'Saturn', 'Science', 'Vega', 'Venus'] },
-  { id: 6, name: '3', sections: ['A', 'B', 'CBSE', 'Commerce', 'Einstein', 'NEB', 'Newton', 'Rigel', 'Saturn', 'Science', 'Vega', 'Venus'] },
-  { id: 7, name: '4', sections: ['A', 'B', 'CBSE', 'Commerce', 'Einstein', 'NEB', 'Newton', 'Rigel', 'Saturn', 'Science', 'Vega', 'Venus'] },
-  { id: 8, name: '5', sections: ['A', 'B', 'CBSE', 'Commerce', 'Einstein', 'NEB', 'Newton', 'Rigel', 'Saturn', 'Science', 'Vega', 'Venus'] },
-  { id: 9, name: '6', sections: ['A', 'B', 'CBSE', 'Commerce', 'Einstein', 'NEB', 'Newton', 'Rigel', 'Saturn', 'Science', 'Vega', 'Venus'] },
-  { id: 10, name: '7', sections: ['A', 'B', 'CBSE', 'Commerce', 'Einstein', 'NEB', 'Newton', 'Rigel', 'Saturn', 'Science', 'Vega', 'Venus'] },
-  { id: 11, name: '8', sections: ['A', 'B', 'CBSE', 'Commerce', 'Einstein', 'NEB', 'Newton', 'Rigel', 'Saturn', 'Science', 'Vega', 'Venus'] },
-  { id: 12, name: '9', sections: ['A', 'B', 'CBSE', 'Commerce', 'Einstein', 'NEB', 'Newton', 'Rigel', 'Saturn', 'Science', 'Vega', 'Venus'] },
-  { id: 13, name: '10', sections: ['A', 'B', 'CBSE', 'Commerce', 'Einstein', 'NEB', 'Newton', 'Rigel', 'Saturn', 'Science', 'Vega', 'Venus'] },
-  { id: 14, name: '11', sections: ['A', 'B', 'CBSE', 'Commerce', 'Einstein', 'NEB', 'Newton', 'Rigel', 'Saturn', 'Science', 'Vega', 'Venus'] },
-  { id: 15, name: '12', sections: ['A', 'B', 'CBSE', 'Commerce', 'Einstein', 'NEB', 'Newton', 'Rigel', 'Saturn', 'Science', 'Vega', 'Venus'] },
-  { id: 16, name: 'Left', sections: ['A', 'B', 'CBSE', 'Commerce', 'Einstein', 'NEB', 'Newton', 'Rigel', 'Saturn', 'Science', 'Vega', 'Venus'] },
-  { id: 17, name: 'Pass-out', sections: ['A', 'B', 'CBSE', 'Commerce', 'Einstein', 'NEB', 'Newton', 'Rigel', 'Saturn', 'Science', 'Vega', 'Venus'] },
+  ...classNames.map((name, i) => ({ id: i + 1, name, sections: sectionsFor(name) })),
+  // Left / passed-out students keep whatever section they were in.
+  { id: classNames.length + 1, name: 'Left', sections: allSections },
+  { id: classNames.length + 2, name: 'Pass-out', sections: allSections },
 ];
 
 export const subjects = [
@@ -105,12 +104,12 @@ const generateStudents = () => {
 export const students = generateStudents();
 
 export const teachers = [
-  { id: 'TCH001', name: 'Ramesh Sharma', subject: 'Mathematics', classes: ['9A', '10A', '10B'], phone: '9851000001', email: 'ramesh@dps.edu.np', status: 'Active', avatar: 'RS', joinDate: '2018-04-01', qualification: 'M.Sc. Mathematics' },
-  { id: 'TCH002', name: 'Sunita Pandey', subject: 'English', classes: ['8A', '9B', '10A'], phone: '9851000002', email: 'sunita@dps.edu.np', status: 'Active', avatar: 'SP', joinDate: '2019-01-15', qualification: 'M.A. English' },
-  { id: 'TCH003', name: 'Gopal Maharjan', subject: 'Science', classes: ['7A', '7B', '8B'], phone: '9851000003', email: 'gopal@dps.edu.np', status: 'Active', avatar: 'GM', joinDate: '2017-07-20', qualification: 'M.Sc. Physics' },
-  { id: 'TCH004', name: 'Anita Basnet', subject: 'Nepali', classes: ['5A', '6A', '6B'], phone: '9851000004', email: 'anita@dps.edu.np', status: 'Active', avatar: 'AB', joinDate: '2020-03-10', qualification: 'M.A. Nepali' },
-  { id: 'TCH005', name: 'Bikram KC', subject: 'Social Studies', classes: ['8A', '9A', '9B'], phone: '9851000005', email: 'bikram@dps.edu.np', status: 'On Leave', avatar: 'BK', joinDate: '2016-05-01', qualification: 'M.A. History' },
-  { id: 'TCH006', name: 'Maya Pradhan', subject: 'Computer Science', classes: ['7A', '8A', '10A'], phone: '9851000006', email: 'maya@dps.edu.np', status: 'Active', avatar: 'MP', joinDate: '2021-01-10', qualification: 'M.Sc. Computer Science' },
+  { id: 'TCH001', name: 'Ramesh Sharma', subject: 'Mathematics', classes: ['9 CBSE', '10 CBSE', '10 NEB'], phone: '9851000001', email: 'ramesh@dps.edu.np', status: 'Active', avatar: 'RS', joinDate: '2018-04-01', qualification: 'M.Sc. Mathematics' },
+  { id: 'TCH002', name: 'Sunita Pandey', subject: 'English', classes: ['8 CBSE', '9 NEB', '10 CBSE'], phone: '9851000002', email: 'sunita@dps.edu.np', status: 'Active', avatar: 'SP', joinDate: '2019-01-15', qualification: 'M.A. English' },
+  { id: 'TCH003', name: 'Gopal Maharjan', subject: 'Science', classes: ['7 A', '7 B', '8 NEB'], phone: '9851000003', email: 'gopal@dps.edu.np', status: 'Active', avatar: 'GM', joinDate: '2017-07-20', qualification: 'M.Sc. Physics' },
+  { id: 'TCH004', name: 'Anita Basnet', subject: 'Nepali', classes: ['5 A', '6 A', '6 B'], phone: '9851000004', email: 'anita@dps.edu.np', status: 'Active', avatar: 'AB', joinDate: '2020-03-10', qualification: 'M.A. Nepali' },
+  { id: 'TCH005', name: 'Bikram KC', subject: 'Social Studies', classes: ['8 CBSE', '9 CBSE', '9 NEB'], phone: '9851000005', email: 'bikram@dps.edu.np', status: 'On Leave', avatar: 'BK', joinDate: '2016-05-01', qualification: 'M.A. History' },
+  { id: 'TCH006', name: 'Maya Pradhan', subject: 'Computer Science', classes: ['7 A', '8 CBSE', '10 CBSE'], phone: '9851000006', email: 'maya@dps.edu.np', status: 'Active', avatar: 'MP', joinDate: '2021-01-10', qualification: 'M.Sc. Computer Science' },
 ];
 
 export const staffPositions = ['Accountant', 'Admin', 'Bus Driver', 'Cleaner', 'Cook', 'Counselor', 'Gate Keeper', 'Nurse', 'Principal', 'Teacher', 'Vice Principal'];
@@ -179,11 +178,11 @@ export const feeData = {
 };
 
 export const homework = [
-  { id: 1, title: 'Chapter 5 Exercise', subject: 'Mathematics', class: '10A', teacher: 'Ramesh Sharma', assignedDate: '2026-09-20', dueDate: '2026-09-23', status: 'active', submissions: 28, total: 35 },
-  { id: 2, title: 'Essay Writing - My Country', subject: 'English', class: '9B', teacher: 'Sunita Pandey', assignedDate: '2026-09-19', dueDate: '2026-09-22', status: 'completed', submissions: 32, total: 32 },
-  { id: 3, title: 'Lab Report - Photosynthesis', subject: 'Science', class: '8A', teacher: 'Gopal Maharjan', assignedDate: '2026-09-21', dueDate: '2026-09-25', status: 'active', submissions: 15, total: 30 },
-  { id: 4, title: 'Map Work - Nepal Districts', subject: 'Social Studies', class: '7A', teacher: 'Bikram KC', assignedDate: '2026-09-18', dueDate: '2026-09-21', status: 'overdue', submissions: 22, total: 28 },
-  { id: 5, title: 'HTML Basics Project', subject: 'Computer Science', class: '10A', teacher: 'Maya Pradhan', assignedDate: '2026-09-22', dueDate: '2026-09-29', status: 'active', submissions: 5, total: 35 },
+  { id: 1, title: 'Chapter 5 Exercise', subject: 'Mathematics', class: '10 CBSE', teacher: 'Ramesh Sharma', assignedDate: '2026-09-20', dueDate: '2026-09-23', status: 'active', submissions: 28, total: 35 },
+  { id: 2, title: 'Essay Writing - My Country', subject: 'English', class: '9 NEB', teacher: 'Sunita Pandey', assignedDate: '2026-09-19', dueDate: '2026-09-22', status: 'completed', submissions: 32, total: 32 },
+  { id: 3, title: 'Lab Report - Photosynthesis', subject: 'Science', class: '8 CBSE', teacher: 'Gopal Maharjan', assignedDate: '2026-09-21', dueDate: '2026-09-25', status: 'active', submissions: 15, total: 30 },
+  { id: 4, title: 'Map Work - Nepal Districts', subject: 'Social Studies', class: '7 A', teacher: 'Bikram KC', assignedDate: '2026-09-18', dueDate: '2026-09-21', status: 'overdue', submissions: 22, total: 28 },
+  { id: 5, title: 'HTML Basics Project', subject: 'Computer Science', class: '10 CBSE', teacher: 'Maya Pradhan', assignedDate: '2026-09-22', dueDate: '2026-09-29', status: 'active', submissions: 5, total: 35 },
 ];
 
 export const examSchedule = [
