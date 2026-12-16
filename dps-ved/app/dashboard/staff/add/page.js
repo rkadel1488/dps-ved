@@ -6,6 +6,7 @@ import { useStudents } from '@/lib/StudentContext';
 import { useToast } from '@/components/Toast/ToastProvider';
 import { staffData, staffPositions, staffDepartments } from '@/lib/mockData';
 import { useStoredList, styles } from '@/components/ClassroomActivity/ClassroomActivity';
+import { resizeImage } from '@/lib/image';
 
 import { EMPLOYMENT_TYPES, RESIDENCY_TYPES, STAFF_TYPES, GENDERS, createStaff, officialEmailOf } from '@/lib/staff';
 const today = () => new Date().toISOString().slice(0, 10);
@@ -14,22 +15,6 @@ const blankStaff = () => ({
   name: '', nameNepali: '', personalEmail: '', officialEmail: '', phone: '', smsNumber: '', username: '',
   image: '', department: '', position: '', employmentType: '', residencyType: '', gender: '',
   staffType: 'Teaching', joinedDate: today(), noPermission: false, access: {},
-});
-
-// Shrinks the photo so it fits in browser storage. shortcut: stored as a small data URL, move to Firebase Storage later.
-const resizeImage = (file) => new Promise((resolve, reject) => {
-  const img = new Image();
-  img.onload = () => {
-    const scale = Math.min(1, 200 / Math.max(img.width, img.height));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.round(img.width * scale);
-    canvas.height = Math.round(img.height * scale);
-    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-    URL.revokeObjectURL(img.src);
-    resolve(canvas.toDataURL('image/jpeg', 0.8));
-  };
-  img.onerror = reject;
-  img.src = URL.createObjectURL(file);
 });
 
 function Input({ label, required, children }) {

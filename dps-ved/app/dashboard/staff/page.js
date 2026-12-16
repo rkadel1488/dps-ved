@@ -182,6 +182,7 @@ function StaffList() {
                   <td>{staff.position}</td>
                   <td>
                     {staff.accessLevel}
+                    {staff.userType && <div style={{ fontSize: 12, color: '#6b7280' }}>{staff.userType}</div>}
                     {staff.accessLevel !== 'No Access' && (
                       <button style={{ marginLeft: 8, color: '#3b82f6', background: 'none', border: 'none', fontSize: 12, cursor: 'pointer', textDecoration: 'underline' }}>
                         Edit
