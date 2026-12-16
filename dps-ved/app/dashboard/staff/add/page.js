@@ -7,10 +7,7 @@ import { useToast } from '@/components/Toast/ToastProvider';
 import { staffData, staffPositions, staffDepartments } from '@/lib/mockData';
 import { useStoredList, styles } from '@/components/ClassroomActivity/ClassroomActivity';
 
-const EMPLOYMENT_TYPES = ['Permanent', 'Temporary', 'Contract', 'Part Time'];
-const RESIDENCY_TYPES = ['Resident', 'Non-Resident'];
-const STAFF_TYPES = ['Teaching', 'Non-Teaching'];
-const GENDERS = ['Male', 'Female', 'Other'];
+import { EMPLOYMENT_TYPES, RESIDENCY_TYPES, STAFF_TYPES, GENDERS, createStaff, officialEmailOf } from '@/lib/staff';
 const today = () => new Date().toISOString().slice(0, 10);
 
 const blankStaff = () => ({
@@ -101,7 +98,7 @@ function AddEditStaffForm() {
     e.preventDefault();
     const others = staff.filter((s) => s.id !== editing?.id);
     const email = form.officialEmail.trim().toLowerCase();
-    if (others.some((s) => (s.officialEmail || s.email).toLowerCase() === email)) {
+    if (others.some((s) => officialEmailOf(s) === email)) {
       return toast.error('Another staff member already uses this official email.');
     }
     if (form.username && others.some((s) => s.username === form.username)) {
@@ -128,14 +125,7 @@ function AddEditStaffForm() {
       setStaff((list) => list.map((s) => (s.id === editing.id ? { ...s, ...record } : s)));
       toast.success(`${form.name} updated.`);
     } else {
-      const next = Math.max(0, ...staff.map((s) => Number(String(s.id).replace(/\D/g, '')) || 0)) + 1;
-      setStaff((list) => [...list, {
-        ...record,
-        id: `STF${String(next).padStart(3, '0')}`,
-        dummyPassword: Math.random().toString(36).slice(2, 10),
-        isShownInApp: true,
-        status: 'Active',
-      }]);
+      setStaff((list) => [...list, ...createStaff([form], list)]);
       toast.success(`${form.name} added.`);
     }
     router.push('/dashboard/staff');
