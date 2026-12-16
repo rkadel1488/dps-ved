@@ -6,3 +6,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Needed so Netlify runs the app as Next.js instead of serving .next as static files (which gives 404s).
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
