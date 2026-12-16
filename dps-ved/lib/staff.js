@@ -44,8 +44,9 @@ export function toIsoDate(value) {
  * Turns mapped spreadsheet rows into staff records.
  * mapping: { fieldKey: columnName }. Returns { rows: [{ line, record, errors }] }.
  * Duplicates are checked against existing staff and against earlier rows in the same file.
+ * partial: skip required checks (used by updates, where a blank cell keeps the old value).
  */
-export function validateStaffRows(rawRows, mapping, existingStaff) {
+export function validateStaffRows(rawRows, mapping, existingStaff, { partial = false } = {}) {
   const emails = new Set(existingStaff.map(officialEmailOf));
   const usernames = new Set(existingStaff.map((s) => s.username).filter(Boolean));
   return rawRows.map((raw, i) => {
@@ -60,7 +61,7 @@ export function validateStaffRows(rawRows, mapping, existingStaff) {
         if (!match) errors.push(`${f.label} must be one of: ${f.options.join(', ')}`);
         v = match || v;
       }
-      if (f.required && !v) errors.push(`${f.label} is required`);
+      if (f.required && !v && !partial) errors.push(`${f.label} is required`);
       record[f.key] = v;
     }
     if (record.officialEmail && !EMAIL_RE.test(record.officialEmail)) errors.push('Official Email is not a valid email');
@@ -80,6 +81,40 @@ export function validateStaffRows(rawRows, mapping, existingStaff) {
       if (record.username) usernames.add(record.username);
     }
     return { line: i + 2, record, errors }; // +2: header row and 1-based rows, as Excel shows them
+  });
+}
+
+const SAME_KEYS = Object.fromEntries(IMPORT_FIELDS.map((f) => [f.key, f.key]));
+/** A staff member's value as it appears in the Excel file. */
+export const staffCell = (s, key) => (key === 'officialEmail' ? officialEmailOf(s)
+  : key === 'username' ? (s.username ? USERNAME_PREFIX + s.username : '') : s[key] ?? '');
+
+/**
+ * Update rows: matched by Staff ID (mapping.id); a blank cell keeps the current value.
+ * Returns [{ line, record, errors }] where record holds the staff id and every merged field.
+ */
+export function validateStaffUpdates(rawRows, mapping, existingStaff) {
+  const working = existingStaff.map((s) => ({ ...s })); // earlier rows' changes count for later duplicate checks
+  const seen = new Set();
+  return rawRows.map((raw, i) => {
+    const line = i + 2;
+    const id = norm(mapping.id ? raw[mapping.id] : '').toUpperCase();
+    const current = working.find((s) => String(s.id).toUpperCase() === id);
+    const fail = (msg) => ({ line, record: { id }, errors: [msg] });
+    if (!id) return fail('Staff ID is required');
+    if (!current) return fail(`No staff with ID ${id}`);
+    if (seen.has(current.id)) return fail('This Staff ID appears more than once in the file');
+    seen.add(current.id);
+    const merged = {};
+    for (const f of IMPORT_FIELDS) {
+      const cell = mapping[f.key] ? raw[mapping[f.key]] : '';
+      merged[f.key] = norm(cell) !== '' ? cell : staffCell(current, f.key);
+    }
+    const [res] = validateStaffRows([merged], SAME_KEYS, working.filter((s) => s !== current), { partial: true });
+    res.line = line;
+    res.record.id = current.id;
+    if (!res.errors.length) Object.assign(current, res.record, { email: res.record.officialEmail || current.email });
+    return res;
   });
 }
 
