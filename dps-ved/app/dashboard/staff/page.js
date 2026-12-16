@@ -1,5 +1,6 @@
 'use client';
-import { use, useState } from 'react';
+import { Suspense, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useStoredList } from '@/components/ClassroomActivity/ClassroomActivity';
 import { useToast } from '@/components/Toast/ToastProvider';
@@ -11,8 +12,13 @@ import {
   HiOutlineEyeOff, HiOutlineRefresh
 } from 'react-icons/hi';
 
-export default function StaffManagementPage({ searchParams }) {
-  const { tab } = use(searchParams);
+// Search params are empty while the page is prerendered, so read them inside Suspense (client-rendered).
+export default function StaffManagementPage() {
+  return <Suspense><StaffList /></Suspense>;
+}
+
+function StaffList() {
+  const tab = useSearchParams().get('tab');
   const toast = useToast();
   const [staffList, setStaffList] = useStoredList('dps_staff', staffData);
   const [departments] = useStoredList('dps_staff_departments', staffDepartments);

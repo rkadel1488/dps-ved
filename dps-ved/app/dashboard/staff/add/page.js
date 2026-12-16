@@ -1,7 +1,7 @@
 'use client';
-import { use, useState } from 'react';
+import { Suspense, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useStudents } from '@/lib/StudentContext';
 import { useToast } from '@/components/Toast/ToastProvider';
 import { staffData, staffPositions, staffDepartments } from '@/lib/mockData';
@@ -60,8 +60,13 @@ function SelectWithAdd({ value, onChange, options, onAdd, placeholder, required 
   );
 }
 
-export default function AddEditStaffPage({ searchParams }) {
-  const { id } = use(searchParams);
+// Search params are empty while the page is prerendered, so read them inside Suspense (client-rendered).
+export default function AddEditStaffPage() {
+  return <Suspense><AddEditStaffForm /></Suspense>;
+}
+
+function AddEditStaffForm() {
+  const id = useSearchParams().get('id');
   const router = useRouter();
   const toast = useToast();
   const { classes } = useStudents();
