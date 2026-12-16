@@ -111,7 +111,8 @@ const menuItems = [
           { title: 'Class Teacher', path: '/dashboard/staff/class-teacher' },
           { title: 'Access Category', path: '/dashboard/staff/access' },
         ]
-      }
+      },
+      { title: 'Reports', path: '/dashboard/staff/reports' },
     ]
   },
   { id: 'elearning', title: 'E-Learning', icon: <HiOutlineDesktopComputer size={20} />, path: '/dashboard/elearning' },
