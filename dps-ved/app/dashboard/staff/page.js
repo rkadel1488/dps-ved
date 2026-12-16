@@ -1,5 +1,8 @@
 'use client';
-import { useState } from 'react';
+import { use, useState } from 'react';
+import Link from 'next/link';
+import { useStoredList } from '@/components/ClassroomActivity/ClassroomActivity';
+import { useToast } from '@/components/Toast/ToastProvider';
 import { staffData, staffPositions, staffDepartments } from '@/lib/mockData';
 import styles from './page.module.css';
 import {
@@ -8,8 +11,20 @@ import {
   HiOutlineEyeOff, HiOutlineRefresh
 } from 'react-icons/hi';
 
-export default function StaffManagementPage() {
-  const [activeTab, setActiveTab] = useState('active');
+export default function StaffManagementPage({ searchParams }) {
+  const { tab } = use(searchParams);
+  const toast = useToast();
+  const [staffList, setStaffList] = useStoredList('dps_staff', staffData);
+  const [departments] = useStoredList('dps_staff_departments', staffDepartments);
+  const [positions] = useStoredList('dps_staff_positions', staffPositions);
+  const [activeTab, setActiveTab] = useState(tab === 'disabled' ? 'disabled' : 'active');
+
+  const toggleStatus = (staff) => {
+    const enable = staff.status !== 'Active';
+    if (!window.confirm(`${enable ? 'Enable' : 'Disable'} ${staff.name}?`)) return;
+    setStaffList((list) => list.map((s) => (s.id === staff.id ? { ...s, status: enable ? 'Active' : 'Disabled' } : s)));
+    toast.success(`${staff.name} ${enable ? 'enabled' : 'disabled'}.`);
+  };
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedPosition, setSelectedPosition] = useState('');
   const [selectedDepartment, setSelectedDepartment] = useState('');
@@ -24,7 +39,7 @@ export default function StaffManagementPage() {
   };
 
   // Filter Data
-  let displayData = staffData.filter(staff => {
+  let displayData = staffList.filter(staff => {
     // Basic Tab filter (assuming Active / Disabled logic)
     if (activeTab === 'active' && staff.status !== 'Active') return false;
     if (activeTab === 'disabled' && staff.status === 'Active') return false;
@@ -89,7 +104,7 @@ export default function StaffManagementPage() {
             onChange={(e) => setSelectedPosition(e.target.value)}
           >
             <option value="">Filter by Position</option>
-            {staffPositions.map(pos => <option key={pos} value={pos}>{pos}</option>)}
+            {positions.map(pos => <option key={pos} value={pos}>{pos}</option>)}
           </select>
 
           <select 
@@ -98,7 +113,7 @@ export default function StaffManagementPage() {
             onChange={(e) => setSelectedDepartment(e.target.value)}
           >
             <option value="">Filter by Department</option>
-            {staffDepartments.map(dep => <option key={dep} value={dep}>{dep}</option>)}
+            {departments.map(dep => <option key={dep} value={dep}>{dep}</option>)}
           </select>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -193,9 +208,11 @@ export default function StaffManagementPage() {
                   </td>
                   <td>
                     <div className={styles.rowActions}>
-                      <button className={`${styles.btnTable} ${styles.btnRed}`}>Disable</button>
+                      <button className={`${styles.btnTable} ${styles.btnRed}`} onClick={() => toggleStatus(staff)}>
+                        {staff.status === 'Active' ? 'Disable' : 'Enable'}
+                      </button>
                       <button className={`${styles.btnTable} ${styles.btnOrange}`}>Detail</button>
-                      <button className={`${styles.btnTable} ${styles.btnBlueTable}`}>Edit</button>
+                      <Link className={`${styles.btnTable} ${styles.btnBlueTable}`} href={`/dashboard/staff/add?id=${staff.id}`}>Edit</Link>
                     </div>
                   </td>
                 </tr>
