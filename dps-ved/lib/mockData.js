@@ -5,7 +5,7 @@
 export const schoolInfo = {
   name: 'Delhi Public School',
   short: 'DPS',
-  address: 'Kathmandu, Nepal',
+  address: 'Biratnagar, Nepal',
   phone: '+977 01-4000000',
   email: 'info@dps.edu.np',
   website: 'www.dps.edu.np',
@@ -121,6 +121,8 @@ export const staffData = [
   { id: 'STF003', name: 'Balaram Yadav', avatar: 'https://ui-avatars.com/api/?name=Balaram+Yadav&background=random', department: 'Transportation', position: 'Bus Driver', accessLevel: 'App user', email: 'balaram@dps.edu.np', dummyPassword: 'password123', phone: '9812345680', isShownInApp: true, status: 'Active' },
   { id: 'STF004', name: 'Gita Subedi', avatar: 'https://ui-avatars.com/api/?name=Gita+Subedi&background=random', department: 'Administration', position: 'Principal', accessLevel: 'Admin', email: 'gita.principal@dps.edu.np', dummyPassword: 'password123', phone: '9812345681', isShownInApp: false, status: 'Active' },
   { id: 'STF005', name: 'Sanjay Gupta', avatar: 'https://ui-avatars.com/api/?name=Sanjay+Gupta&background=random', department: 'Security', position: 'Gate Keeper', accessLevel: 'No Access', email: 'sanjay.guard@dps.edu.np', dummyPassword: 'password123', phone: '9812345682', isShownInApp: false, status: 'Active' },
+  // Linked to the demo teacher login (teacher@dps.edu) by email.
+  { id: 'STF006', name: 'Ramesh Sharma', avatar: 'https://ui-avatars.com/api/?name=Ramesh+Sharma&background=random', department: 'Academics', position: 'Teacher', staffType: 'Teaching', accessLevel: 'App user', email: 'teacher@dps.edu', dummyPassword: 'password123', phone: '9812345683', isShownInApp: true, status: 'Active' },
 ];
 
 export const recentNotices = [
