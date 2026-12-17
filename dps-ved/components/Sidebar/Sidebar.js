@@ -29,8 +29,7 @@ const menuItems = [
           { title: 'Homework', path: '/dashboard/academic/classroom-activities/homework' },
           { title: 'Check Homework', path: '/dashboard/academic/classroom-activities/check-homework' },
           { title: 'Reading Materials', path: '/dashboard/academic/classroom-activities/reading-materials' },
-          { title: 'Daily Report', path: '/dashboard/academic/classroom-activities/daily-report' },
-          { title: 'Routine', path: '/dashboard/academic/classroom-activities/routine' }
+          { title: 'Daily Report', path: '/dashboard/academic/classroom-activities/daily-report' }
         ]
       },
       {
