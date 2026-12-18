@@ -109,7 +109,16 @@ const menuItems = [
           { title: 'Class Teacher', path: '/dashboard/staff/class-teacher' },
         ]
       },
-      { title: 'Reports', path: '/dashboard/staff/reports' },
+      {
+        title: 'Reports',
+        path: '/dashboard/staff/reports',
+        submenus: [
+          { title: 'Print Data', path: '/dashboard/staff/reports/print-data' },
+          { title: 'Download Data', path: '/dashboard/staff/reports/download-data' },
+          { title: 'Recruitment Report', path: '/dashboard/staff/reports/recruitment' },
+          { title: 'Staff Documents', path: '/dashboard/staff/reports/documents' },
+        ]
+      },
     ]
   },
   { id: 'elearning', title: 'E-Learning', icon: <HiOutlineDesktopComputer size={20} />, path: '/dashboard/elearning' },
@@ -126,18 +135,17 @@ const getActiveMenuIds = (path) => {
 
   for (const item of menuItems) {
     if (item.submenus && item.submenus.length > 0) {
-      // 1. Check if a leaf sub-sub-item matches
+      // 1. Find the sub-sub-item whose path matches the URL most closely, so a deep link like
+      //    /dashboard/staff/reports/x opens Reports, not Staff (whose List item is /dashboard/staff).
+      let best = null;
       for (const sub of item.submenus) {
-        const subId = sub.title.toLowerCase().replace(/\s+/g, '-');
-        if (sub.submenus && sub.submenus.length > 0) {
-          const hasChildMatch = sub.submenus.some(child => 
-            path === child.path || path.startsWith(child.path + '/') || path.startsWith(child.path + '?')
-          );
-          if (hasChildMatch || path === sub.path) {
-            return { topId: item.id, subId };
-          }
+        if (!sub.submenus?.length) continue;
+        for (const target of [sub, ...sub.submenus]) {
+          const hit = path === target.path || path.startsWith(target.path + '/') || path.startsWith(target.path + '?');
+          if (hit && (!best || target.path.length > best.len)) best = { len: target.path.length, sub };
         }
       }
+      if (best) return { topId: item.id, subId: best.sub.title.toLowerCase().replace(/\s+/g, '-') };
 
       // 2. Check if path starts with sub.path (excluding if sub.path equals parent item.path)
       for (const sub of item.submenus) {
@@ -189,12 +197,8 @@ export default function Sidebar({ isOpen, onClose }) {
       setExpandedTopLevel(id);
 
       // If the current URL belongs to this top-level, expand its submenu; otherwise keep submenus collapsed
-      const targetItem = menuItems.find(item => item.id === id);
-      const activeSub = targetItem?.submenus?.find(sub => 
-        sub.submenus?.some(child => pathname === child.path || pathname.startsWith(child.path + '/')) ||
-        (sub.path !== targetItem.path && (pathname === sub.path || pathname.startsWith(sub.path + '/')))
-      );
-      setExpandedSubMenu(activeSub ? activeSub.title.toLowerCase().replace(/\s+/g, '-') : null);
+      const active = getActiveMenuIds(pathname);
+      setExpandedSubMenu(active.topId === id ? active.subId : null);
     }
   };
 
