@@ -49,6 +49,10 @@ export const subjects = [
   'English', 'Mathematics', 'Science', 'Social Studies', 'Nepali',
   'Computer Science', 'Health & PE', 'Moral Education', 'Optional Math',
   'Account', 'Economics', 'Environment', 'Art & Craft',
+  // School subjects from the exam-detail form
+  'Swimming/ECA', 'Accountability', 'Positive Thoughts', 'Arts and Crafts Studies', 'Integrity', 'Empathy',
+  'Gratitude', 'Collaboration', 'Computational thinking & coding', 'Humility', 'Com. English',
+  'Positive Behaviour', 'Creative thinking', 'Sanskrit', 'CT & AI', 'Table Tennis',
 ];
 
 const firstNames = ['Aarav', 'Priya', 'Rohan', 'Sita', 'Anil', 'Kavya', 'Nishan', 'Deepa', 'Bikash', 'Anisha', 'Manish', 'Roshni'];

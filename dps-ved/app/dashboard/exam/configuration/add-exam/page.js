@@ -1,9 +1,8 @@
 'use client';
 import { useState } from 'react';
 import { useToast } from '@/components/Toast/ToastProvider';
-import { subjects } from '@/lib/mockData';
-import { EXAM_TYPES, EXAM_YEARS, initialExams } from '@/lib/exams';
-import { ClassOptions } from '@/components/ClassOptions/ClassOptions';
+import { EXAM_TYPES, initialExams } from '@/lib/exams';
+import AddExamDetail from './ExamDetail';
 import { useStoredList, styles } from '@/components/ClassroomActivity/ClassroomActivity';
 
 const ROLES = [
@@ -134,84 +133,6 @@ function ExamsList({ exams, setExams, onEdit, details, setDetails }) {
   );
 }
 
-// shortcut: the subject columns are a best guess at the exam-detail form; adjust once its screenshot arrives.
-function AddExamDetail({ exams, details, setDetails }) {
-  const toast = useToast();
-  const [sel, setSel] = useState({ exam: '', cls: '', year: '' });
-  const [draft, setDraft] = useState({});
-  const key = sel.exam && sel.cls && sel.year ? `${sel.exam}|${sel.cls}|${sel.year}` : '';
-
-  const choose = (k, v) => {
-    const next = { ...sel, [k]: v };
-    setSel(next);
-    const nk = next.exam && next.cls && next.year ? `${next.exam}|${next.cls}|${next.year}` : '';
-    setDraft(nk ? details[nk] || {} : {});
-  };
-  const setCell = (subject, field, value) => setDraft((d) => ({ ...d, [subject]: { ...d[subject], [field]: value } }));
-
-  const save = () => {
-    const rows = Object.entries(draft).filter(([, r]) => r && Object.values(r).some(Boolean));
-    for (const [subject, r] of rows) {
-      const full = Number(r.full), pass = Number(r.pass);
-      if (r.full && !(full > 0)) return toast.error(`${subject}: Full Marks must be more than 0.`);
-      if (r.pass && !(pass >= 0)) return toast.error(`${subject}: Pass Marks can't be negative.`);
-      if (r.full && r.pass && pass > full) return toast.error(`${subject}: Pass Marks can't be more than Full Marks.`);
-    }
-    setDetails({ ...details, [key]: Object.fromEntries(rows) });
-    toast.success(`Exam details saved for ${rows.length} subject(s).`);
-  };
-
-  const field = { className: styles.inputField, style: { minWidth: 110 } };
-  return (
-    <>
-      <div style={{ display: 'grid', gap: 12, maxWidth: 230 }}>
-        <div>
-          <label className={styles.label} htmlFor="ed-exam">Exam</label>
-          <select id="ed-exam" className={styles.inputField} value={sel.exam} onChange={(e) => choose('exam', e.target.value)}>
-            <option value="">Select Exam</option>
-            {exams.filter((e) => e.visible).map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
-          </select>
-        </div>
-        <div>
-          <label className={styles.label} htmlFor="ed-class">Class</label>
-          <select id="ed-class" className={styles.inputField} value={sel.cls} onChange={(e) => choose('cls', e.target.value)}>
-            <option value="">Select Class</option>
-            <ClassOptions />
-          </select>
-        </div>
-        <div>
-          <label className={styles.label} htmlFor="ed-year">Exam Year</label>
-          <select id="ed-year" className={styles.inputField} value={sel.year} onChange={(e) => choose('year', e.target.value)}>
-            <option value="">Select Year</option>
-            {EXAM_YEARS.map((y) => <option key={y}>{y}</option>)}
-          </select>
-        </div>
-      </div>
-      {key && (
-        <>
-          <div className={styles.tableWrap} style={{ marginTop: 20 }}>
-            <table className={styles.table}>
-              <thead><tr><th>Subject</th><th>Exam Date</th><th>Start Time</th><th>Full Marks</th><th>Pass Marks</th></tr></thead>
-              <tbody>
-                {subjects.map((s) => (
-                  <tr key={s}>
-                    <td>{s}</td>
-                    <td><input type="date" aria-label={`${s} exam date`} {...field} value={draft[s]?.date || ''} onChange={(e) => setCell(s, 'date', e.target.value)} /></td>
-                    <td><input type="time" aria-label={`${s} start time`} {...field} value={draft[s]?.time || ''} onChange={(e) => setCell(s, 'time', e.target.value)} /></td>
-                    <td><input type="number" min="1" aria-label={`${s} full marks`} {...field} value={draft[s]?.full || ''} onChange={(e) => setCell(s, 'full', e.target.value)} /></td>
-                    <td><input type="number" min="0" aria-label={`${s} pass marks`} {...field} value={draft[s]?.pass || ''} onChange={(e) => setCell(s, 'pass', e.target.value)} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p style={{ fontSize: 13, color: '#6b7280' }}>Leave a subject blank if it isn&apos;t part of this exam.</p>
-          <button type="button" className={styles.submitBtn} onClick={save}>Save Exam Detail</button>
-        </>
-      )}
-    </>
-  );
-}
 
 const TABS = ['Add Exam', 'Exams List', 'Add Exam Detail'];
 
