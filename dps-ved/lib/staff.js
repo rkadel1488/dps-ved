@@ -3,7 +3,7 @@
 export const USERNAME_PREFIX = 'DPS-';
 export const EMPLOYMENT_TYPES = ['Permanent', 'Temporary', 'Contract', 'Part Time'];
 export const RESIDENCY_TYPES = ['Resident', 'Non-Resident'];
-export const STAFF_TYPES = ['Teaching', 'Non-Teaching'];
+export const STAFF_TYPES = ['Admin', 'Teaching', 'Non-Teaching', 'Non-Teaching (Technical)'];
 export const GENDERS = ['Male', 'Female', 'Other'];
 
 // Import columns, in sample-file order. `required` matches the Add/Edit form.

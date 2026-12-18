@@ -12,7 +12,7 @@ export default function ClassTeacherPage() {
   const [staff, setStaff] = useStoredList('dps_staff', staffData);
   const [assigned, setAssigned] = useStoredList('dps_class_teachers', {});
 
-  const teachers = staff.filter((s) => s.status === 'Active' && s.staffType !== 'Non-Teaching');
+  const teachers = staff.filter((s) => s.status === 'Active' && !s.staffType?.startsWith('Non-Teaching'));
   const nameOf = (id) => staff.find((s) => s.id === id)?.name || id;
   const rows = classes.flatMap((c) => c.sections.map((sec) => ({ cls: c.name, sec, key: `${c.name}|${sec}` })));
 

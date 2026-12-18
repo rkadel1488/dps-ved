@@ -28,7 +28,7 @@ function StaffList() {
   const toggleStatus = (staff) => {
     const enable = staff.status !== 'Active';
     if (!window.confirm(`${enable ? 'Enable' : 'Disable'} ${staff.name}?`)) return;
-    setStaffList((list) => list.map((s) => (s.id === staff.id ? { ...s, status: enable ? 'Active' : 'Disabled' } : s)));
+    setStaffList((list) => list.map((s) => (s.id === staff.id ? { ...s, status: enable ? 'Active' : 'Disabled', disabledDate: enable ? '' : new Date().toISOString().slice(0, 10) } : s)));
     toast.success(`${staff.name} ${enable ? 'enabled' : 'disabled'}.`);
   };
   const [searchTerm, setSearchTerm] = useState('');
