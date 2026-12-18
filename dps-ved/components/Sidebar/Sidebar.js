@@ -116,7 +116,6 @@ const menuItems = [
           { title: 'Print Data', path: '/dashboard/staff/reports/print-data' },
           { title: 'Download Data', path: '/dashboard/staff/reports/download-data' },
           { title: 'Recruitment Report', path: '/dashboard/staff/reports/recruitment' },
-          { title: 'Staff Documents', path: '/dashboard/staff/reports/documents' },
         ]
       },
     ]
