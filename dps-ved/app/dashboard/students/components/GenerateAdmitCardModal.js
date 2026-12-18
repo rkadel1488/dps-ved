@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import styles from './GenerateResultModal.module.css';
+import ExamOptions from '@/components/ExamOptions/ExamOptions';
 import { ClassOptions, SectionOptions } from '@/components/ClassOptions/ClassOptions';
 
 export default function GenerateAdmitCardModal({ onClose }) {
@@ -31,9 +32,7 @@ export default function GenerateAdmitCardModal({ onClose }) {
           <div className={styles.formControls} style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '15px' }}>
             <select className={styles.selectInput} value={exam} onChange={(e) => setExam(e.target.value)}>
               <option value="">Select Exam</option>
-              <option value="TA-I">TA-I (3-7)</option>
-              <option value="TA-II">TA-II</option>
-              <option value="Final">Final</option>
+              <ExamOptions />
             </select>
             <select className={styles.selectInput} value={studentClass} onChange={(e) => { setStudentClass(e.target.value); setSection(''); }}>
               <option value="">Select Class</option>

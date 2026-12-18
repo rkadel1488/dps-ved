@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import styles from './GenerateResultModal.module.css';
+import ExamOptions from '@/components/ExamOptions/ExamOptions';
 
 export default function GenerateCASModal({ onClose }) {
   const [exam, setExam] = useState('');
@@ -21,9 +22,7 @@ export default function GenerateCASModal({ onClose }) {
               <label style={{ marginBottom: '5px', fontSize: '14px' }}>Select Exam</label>
               <select className={styles.selectInput} value={exam} onChange={(e) => setExam(e.target.value)}>
                 <option value="">Select Exam</option>
-                <option value="TA-I">TA-I (3-7)</option>
-                <option value="TA-II">TA-II</option>
-                <option value="Final">Final Term</option>
+                <ExamOptions />
               </select>
             </div>
           </div>

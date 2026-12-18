@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import styles from './GenerateResultModal.module.css';
+import ExamOptions from '@/components/ExamOptions/ExamOptions';
 
 export default function GenerateResultModal({ onClose }) {
   const [useCustomTemplates, setUseCustomTemplates] = useState(true);
@@ -36,9 +37,8 @@ export default function GenerateResultModal({ onClose }) {
               value={term}
               onChange={(e) => setTerm(e.target.value)}
             >
-              <option value="">TA-I (3-7)</option>
-              <option value="TA-II">TA-II</option>
-              <option value="Final">Final Term</option>
+              <option value="">Select Exam</option>
+              <ExamOptions />
             </select>
             <select 
               className={styles.selectInput}
