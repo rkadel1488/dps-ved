@@ -122,7 +122,38 @@ const menuItems = [
   },
   { id: 'elearning', title: 'E-Learning', icon: <HiOutlineDesktopComputer size={20} />, path: '/dashboard/elearning' },
   { id: 'attendance', title: 'Attendance Management', icon: <HiOutlineCalendar size={20} />, path: '/dashboard/attendance' },
-  { id: 'exam', title: 'Exam Management', icon: <HiOutlineClipboardList size={20} />, path: '/dashboard/exam' },
+  {
+    id: 'exam',
+    title: 'Exam Management',
+    icon: <HiOutlineClipboardList size={20} />,
+    path: '/dashboard/exam',
+    submenus: [
+      {
+        title: 'Exam Configuration',
+        path: '/dashboard/exam/configuration',
+        submenus: [
+          { title: 'Add Exam', path: '/dashboard/exam/configuration/add-exam' },
+          { title: 'Print Exam Routine', path: '/dashboard/exam/configuration/print-exam-routine' },
+          { title: 'Selective Remarks', path: '/dashboard/exam/configuration/selective-remarks' },
+          { title: 'Selective Remarks List', path: '/dashboard/exam/configuration/selective-remarks-list' },
+          { title: 'Student Specific Remarks', path: '/dashboard/exam/configuration/student-specific-remarks' },
+          { title: 'Subject Specific Remarks', path: '/dashboard/exam/configuration/subject-specific-remarks' },
+          { title: 'Manual Attendance', path: '/dashboard/exam/configuration/manual-attendance' },
+          { title: 'Subject Attendance', path: '/dashboard/exam/configuration/subject-attendance' },
+          { title: 'Student Exam Details', path: '/dashboard/exam/configuration/student-exam-details' },
+          { title: 'Room Allocation Report', path: '/dashboard/exam/configuration/room-allocation-report' },
+          { title: 'Group Class Association', path: '/dashboard/exam/configuration/group-class-association' },
+          { title: 'Mobile App Settings', path: '/dashboard/exam/configuration/mobile-app-settings' },
+        ]
+      },
+      // Sub-items of these come with their screenshots; each opens a coming-soon page for now.
+      { title: 'Exams', path: '/dashboard/exam/exams' },
+      { title: 'Ledgers', path: '/dashboard/exam/ledgers' },
+      { title: 'General Evaluation', path: '/dashboard/exam/general-evaluation' },
+      { title: 'CAS', path: '/dashboard/exam/cas' },
+      { title: 'Selective Exam', path: '/dashboard/exam/selective-exam' },
+    ]
+  },
   { id: 'library', title: 'Library Management', icon: <HiOutlineBookOpen size={20} />, path: '/dashboard/library' },
   { id: 'admission', title: 'Admission Portal', icon: <HiOutlineUserGroup size={20} />, path: '/dashboard/admission' },
   { id: 'content', title: 'Content Management', icon: <HiOutlineClipboardList size={20} />, path: '/dashboard/content' },
